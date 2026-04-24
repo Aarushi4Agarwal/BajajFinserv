@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BFHL Tester</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 50px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: bold;
+      color: #444;
+    }
+
+    textarea {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      resize: none;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 15px;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #007BFF;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    .output-container {
+      margin-top: 25px;
+    }
+
+    pre {
+      background: #1e1e1e;
+      color: #00ff90;
+      padding: 15px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 13px;
+    }
+
+    .error {
+      color: red;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Bajaj Finserv FullStack Task</h1>
+
+  <label>Enter edges (Kindly keep it comma separated)</label>
+  <textarea id="input" rows="4" placeholder="A->B, A->C, B->D"></textarea>
+
+  <button onclick="sendData()">Submit</button>
+
+  <div id="error" class="error"></div>
+
+  <div class="output-container">
+    <h3>Response:</h3>
+    <pre id="output">{ }</pre>
+  </div>
+</div>
+
+<script>
+async function sendData() {
+  const rawInput = document.getElementById("input").value;
+
+  const dataArray = rawInput.split(",").map(e => e.trim());
+
+  document.getElementById("error").innerText = "";
+
+  try {
+    const response = await fetch("http://localhost:3000/bfhl", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ data: dataArray })
+    });
+
+    const result = await response.json();
+
+    document.getElementById("output").innerText =
+      JSON.stringify(result, null, 2);
+
+  } catch (error) {
+    document.getElementById("error").innerText =
+      "❌ Error connecting to API";
+  }
+}
+</script>
+
+</body>
+</html>
